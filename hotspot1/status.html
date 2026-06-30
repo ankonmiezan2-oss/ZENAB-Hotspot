@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ZENAB Informatique | Statut de connexion</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+
+    <section class="hero">
+
+        <div class="hero-logo">
+
+            <h1>ZENAB</h1>
+
+            <span>INFORMATIQUE</span>
+
+        </div>
+
+        <p class="hero-slogan">
+
+            Performance • Qualité • Confiance
+
+        </p>
+
+        <div class="hero-banner">
+
+            <div class="status-online">
+
+                🟢 Connecté
+
+            </div>
+
+            <h2>
+
+                Accès Internet actif
+
+            </h2>
+
+            <p>
+
+                Votre connexion est établie.
+                Consultez les informations de votre session.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+         PANNEAU
+    =========================================== -->
+
+    <section class="login-panel">
+
+        <div class="login-header">
+
+            <h2>
+
+                Statut de votre connexion
+
+            </h2>
+
+            <p>
+
+                Informations de la session Hotspot
+
+            </p>
+
+        </div>
+
+        <!-- ==========================================
+             UTILISATEUR
+        =========================================== -->
+
+        <div class="offer-card">
+
+            <h4>
+
+                👤 Informations générales
+
+            </h4>
+
+            <ul>
+
+                <li>
+
+                    Utilisateur
+
+                    <strong>
+
+                        $(username)
+
+                    </strong>
+
+                </li>
+
+                <li>
+
+                    Adresse IP
+
+                    <strong>
+
+                        $(ip)
+
+                    </strong>
+
+                </li>
+
+                <li>
+
+                    Adresse MAC
+
+                    <strong>
+
+                        $(mac)
+
+                    </strong>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <br>        <!-- ==========================================
+             SESSION
+        =========================================== -->
+
+        <div class="offer-card">
+
+            <h4>
+
+                📊 Informations de la session
+
+            </h4>
+
+            <ul>
+
+                <li>
+
+                    Temps de connexion
+
+                    <strong>
+
+                        $(uptime)
+
+                    </strong>
+
+                </li>
+
+                <li>
+
+                    Temps restant
+
+                    <strong>
+
+                        $(if session-time-left)
+                        $(session-time-left)
+                        $(else)
+                        Illimité
+                        $(endif)
+
+                    </strong>
+
+                </li>
+
+                <li>
+
+                    Téléchargement
+
+                    <strong>
+
+                        $(bytes-in-nice)
+
+                    </strong>
+
+                </li>
+
+                <li>
+
+                    Envoi
+
+                    <strong>
+
+                        $(bytes-out-nice)
+
+                    </strong>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <br>
+
+        <!-- ==========================================
+             ACTIONS
+        =========================================== -->
+
+        <div class="support">
+
+            <h3>
+
+                Actions
+
+            </h3>
+
+            <div class="support-buttons">
+
+                <a
+                    href="$(link-logout)"
+                    class="support-btn call">
+
+                    🔌 Déconnexion
+
+                </a>
+
+                <a
+                    href="$(link-status)"
+                    class="support-btn money">
+
+                    🔄 Actualiser
+
+                </a>
+
+                <a
+                    href="https://wa.me/225XXXXXXXXXX"
+                    target="_blank"
+                    class="support-btn whatsapp">
+
+                    💬 Assistance
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <br>        <!-- ==========================================
+             INFORMATIONS
+        =========================================== -->
+
+        <div class="offer-card">
+
+            <h4>
+
+                ℹ️ Informations
+
+            </h4>
+
+            <p style="padding:20px;line-height:1.8;">
+
+                Merci d'utiliser le réseau Wi-Fi de
+
+                <strong>ZENAB Informatique</strong>.
+
+                Pour toute assistance ou achat d'un nouveau forfait,
+                contactez notre service client.
+
+            </p>
+
+        </div>
+
+        <!-- ==========================================
+             FOOTER
+        =========================================== -->
+
+        <footer class="portal-footer">
+
+            <div>
+
+                📍 Agence Koumassi
+
+            </div>
+
+            <div>
+
+                📍 Agence Grand-Bassam
+
+            </div>
+
+            <div>
+
+                📞 Assistance :
+                +225 XX XX XX XX XX
+
+            </div>
+
+            <div>
+
+                💬 WhatsApp :
+                +225 XX XX XX XX XX
+
+            </div>
+
+            <div>
+
+                © 2026
+                ZENAB Informatique
+
+            </div>
+
+            <div>
+
+                Performance • Qualité • Confiance
+
+            </div>
+
+        </footer>
+
+    </section>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
