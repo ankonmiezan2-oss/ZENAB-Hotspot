@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZENAB Informatique | Hotspot Premium</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    $(if chap-id)
+    <script src="md5.js"></script>
+
+    <script>
+
+    function doLogin(){
+
+        if(document.login.password.value!=""){
+
+            document.sendin.username.value =
+                document.login.username.value;
+
+            document.sendin.password.value =
+                hexMD5(
+                    "$(chap-id)"
+                    +
+                    document.login.password.value
+                    +
+                    "$(chap-challenge)"
+                );
+
+            document.sendin.submit();
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    </script>
+    $(endif)
+
+</head>
+
+<body>
+
+$(if chap-id)
+
+<form name="sendin"
+      action="$(link-login-only)"
+      method="post"
+      style="display:none">
+
+    <input type="hidden" name="username">
+    <input type="hidden" name="password">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+
+</form>
+
+$(endif)
+
+<div class="page">
+
+    <!-- ===========================
+         COLONNE GAUCHE
+    ============================ -->
+
+    <section class="hero">
+
+        <div class="hero-logo">
+
+            <h1>ZENAB</h1>
+
+            <span>INFORMATIQUE</span>
+
+        </div>
+
+        <p class="hero-slogan">
+
+            Performance • Qualité • Confiance
+
+        </p>
+
+        <div class="hero-banner">
+
+            <div class="status-online">
+
+                🟢 Réseau disponible
+
+            </div>
+
+            <h2>
+
+                Internet Haut Débit
+
+            </h2>
+
+            <p>
+
+                Bienvenue sur le réseau Wi-Fi ZENAB Informatique.
+
+                Connectez-vous pour accéder à Internet.
+
+            </p>
+
+        </div>
+
+        <div class="hero-features">
+
+            <div>✔ Connexion rapide</div>
+
+            <div>✔ Navigation sécurisée</div>
+
+            <div>✔ Assistance technique</div>
+
+            <div>✔ Compatible Smartphone / PC / TV</div>
+
+        </div>
+
+    </section>
+
+    <!-- ===========================
+         COLONNE DROITE
+    ============================ -->
+
+    <section class="login-panel">
+
+        <div class="login-header">
+
+            <h2>Connexion</h2>
+
+            <p>
+
+                Choisissez votre mode de connexion
+
+            </p>
+
+        </div>
+
+        <!-- MENU -->
+
+        <div class="login-tabs">
+
+            <button
+                id="tab-code"
+                class="tab active"
+                type="button">
+
+                🔑 Code d'accès
+
+            </button>
+
+            <button
+                id="tab-account"
+                class="tab"
+                type="button">
+
+                👤 Compte client
+
+            </button>
+
+        </div>
+
+        <!-- Les formulaires arrivent dans la Partie 2 -->        <!-- ======================================================
+             FORMULAIRE : CODE D'ACCÈS
+        ======================================================= -->
+
+        <div id="code-login" class="login-content">
+
+            <form
+                name="voucherLogin"
+                action="$(link-login-only)"
+                method="post">
+
+                <input
+                    type="hidden"
+                    name="dst"
+                    value="$(link-orig)">
+
+                <input
+                    type="hidden"
+                    name="popup"
+                    value="true">
+
+                <label for="voucher-code">
+
+                    Code d'accès
+
+                </label>
+
+                <input
+                    id="voucher-code"
+                    class="input"
+                    type="text"
+                    name="username"
+                    value="$(username)"
+                    placeholder="Entrez votre code"
+                    autocomplete="username"
+                    required>
+
+                <!-- Le mot de passe reste vide.
+                     Avec votre User Manager, le code sera utilisé
+                     comme identifiant. -->
+<input
+    type="hidden"
+    id="voucher-password"
+    name="password"
+    value="">
+         
+
+                <button
+                    class="btn"
+                    type="submit">
+
+                    🔓 Se connecter
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ======================================================
+             FORMULAIRE : COMPTE CLIENT
+        ======================================================= -->
+
+        <div
+            id="account-login"
+            class="login-content"
+            style="display:none;">
+
+            <form
+                name="login"
+                action="$(link-login-only)"
+                method="post"
+
+                $(if chap-id)
+                onsubmit="return doLogin()"
+                $(endif)
+
+            >
+
+                <input
+                    type="hidden"
+                    name="dst"
+                    value="$(link-orig)">
+
+                <input
+                    type="hidden"
+                    name="popup"
+                    value="true">
+
+                <label>
+
+                    Nom d'utilisateur
+
+                </label>
+
+                <input
+                    class="input"
+                    type="text"
+                    name="username"
+                    value="$(username)"
+                    autocomplete="username"
+                    placeholder="Nom d'utilisateur"
+                    required>
+
+                <label>
+
+                    Mot de passe
+
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        id="password"
+                        class="input"
+                        type="password"
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Mot de passe"
+                        required>
+
+                    <button
+                        id="togglePassword"
+                        class="password-toggle"
+                        type="button">
+
+                        👁
+
+                    </button>
+
+                </div>
+
+        <label class="remember">
+
+    <input
+        id="remember"
+        type="checkbox"
+        name="remember">
+
+    Se souvenir de moi
+
+</label> 
+
+                <button
+                    class="btn"
+                    type="submit">
+
+                    🔐 Se connecter
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ======================================================
+             MESSAGE D'ERREUR MIKROTIK
+        ======================================================= -->
+
+        $(if error)
+
+        <div class="alert alert-error">
+
+            $(error)
+
+        </div>
+
+        $(endif)        <!-- ======================================================
+             NOS OFFRES
+        ======================================================= -->
+
+        <section class="offers">
+
+            <h3>Nos forfaits Internet</h3>
+
+            <div class="offer-grid">
+
+                <!-- 1 SEMAINE -->
+
+                <article class="offer-card">
+
+                    <div class="offer-color green"></div>
+
+                    <h4>🟢 1 SEMAINE</h4>
+
+                    <ul>
+
+                        <li>📅 7 jours</li>
+
+                        <li>🚀 2 Mbps</li>
+
+                        <li>📱 1 appareil</li>
+
+                        <li>💰 1 000 FCFA</li>
+
+                    </ul>
+
+                    <a
+                        class="offer-button"
+
+                        href="https://wa.me/225XXXXXXXXXX?text=Bonjour%20ZENAB%20Informatique,%20je%20souhaite%20acheter%20un%20code%201%20SEMAINE."
+
+                        target="_blank">
+
+                        Acheter sur WhatsApp
+
+                    </a>
+
+                </article>
+
+                <!-- 1 MOIS -->
+
+                <article class="offer-card">
+
+                    <div class="offer-color blue"></div>
+
+                    <h4>🔵 1 MOIS</h4>
+
+                    <ul>
+
+                        <li>📅 30 jours</li>
+
+                        <li>🚀 5 Mbps</li>
+
+                        <li>📱 1 appareil</li>
+
+                        <li>💰 3 000 FCFA</li>
+
+                    </ul>
+
+                    <a
+                        class="offer-button"
+
+                        href="https://wa.me/225XXXXXXXXXX?text=Bonjour%20ZENAB%20Informatique,%20je%20souhaite%20acheter%20un%20code%201%20MOIS."
+
+                        target="_blank">
+
+                        Acheter sur WhatsApp
+
+                    </a>
+
+                </article>
+
+                <!-- 1 MOIS TELE -->
+
+                <article class="offer-card">
+
+                    <div class="offer-color purple"></div>
+
+                    <h4>🟣 1 MOIS TELE</h4>
+
+                    <ul>
+
+                        <li>📺 Streaming</li>
+
+                        <li>🚀 5 Mbps</li>
+
+                        <li>📅 30 jours</li>
+
+                        <li>💰 3 000 FCFA</li>
+
+                    </ul>
+
+                    <a
+                        class="offer-button"
+
+                        href="https://wa.me/225XXXXXXXXXX?text=Bonjour%20ZENAB%20Informatique,%20je%20souhaite%20acheter%20un%20code%201%20MOIS%20TELE."
+
+                        target="_blank">
+
+                        Acheter sur WhatsApp
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+             ASSISTANCE
+        ======================================================= -->
+
+        <section class="support">
+
+            <h3>Besoin d'aide ?</h3>
+
+            <div class="support-buttons">
+
+                <a href="https://wa.me/225XXXXXXXXXX"
+                   class="support-btn whatsapp"
+                   target="_blank">
+
+                    💬 WhatsApp
+
+                </a>
+
+                <a href="tel:+225XXXXXXXXXX"
+                   class="support-btn call">
+
+                    📞 Appeler
+
+                </a>
+
+                <a href="#"
+                   class="support-btn money">
+
+                    💳 Mobile Money
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+             FOOTER
+        ======================================================= -->
+
+        <footer class="portal-footer">
+
+            <div>
+
+                📍 Koumassi
+
+            </div>
+
+            <div>
+
+                📍 Grand-Bassam
+
+            </div>
+
+            <div>
+
+                © 2026 ZENAB Informatique
+
+            </div>
+
+        </footer>
+
+    </section>
+
+</div>
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

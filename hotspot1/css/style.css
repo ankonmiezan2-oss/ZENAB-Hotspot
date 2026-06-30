@@ -1,20 +1,2285 @@
-@import url("./base/variables.css");
-@import url("./base/reset.css");
-@import url("./base/typography.css");
+/*=========================================================
+  ZENAB HOTSPOT PREMIUM
+  style.css
+  Compatible MikroTik RouterOS 6.49
+=========================================================*/
 
-@import url("./layout/header.css");
-@import url("./layout/footer.css");
-@import url("./layout/grid.css");
+/*=========================================================
+  RESET
+=========================================================*/
 
-@import url("./components/button.css");
-@import url("./components/card.css");
-@import url("./components/form.css");
-@import url("./components/input.css");
-@import url("./components/modal.css");
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-@import url("./pages/login.css");
-@import url("./pages/status.css");
-@import url("./pages/logout.css");
+html{
+    scroll-behavior:smooth;
+}
 
-@import url("./animations.css");
-@import url("./responsive.css");
+body{
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:#071a2d;
+
+    color:#ffffff;
+
+    line-height:1.5;
+
+    min-height:100vh;
+
+}
+
+/*=========================================================
+  VARIABLES
+=========================================================*/
+
+:root{
+
+    --primary:#0077ff;
+
+    --primary-dark:#0059d6;
+
+    --secondary:#00c2ff;
+
+    --green:#00c853;
+
+    --purple:#8e24aa;
+
+    --orange:#ff9800;
+
+    --danger:#e53935;
+
+    --success:#43a047;
+
+    --white:#ffffff;
+
+    --black:#000000;
+
+    --text:#f5f7fb;
+
+    --muted:#c7d1dc;
+
+    --glass:
+
+        rgba(255,255,255,.10);
+
+    --glass-border:
+
+        rgba(255,255,255,.20);
+
+    --shadow:
+
+        0 15px 45px rgba(0,0,0,.35);
+
+    --radius:18px;
+
+    --transition:.30s ease;
+
+}
+
+/*=========================================================
+  LIENS
+=========================================================*/
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+/*=========================================================
+  IMAGES
+=========================================================*/
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+/*=========================================================
+  LISTES
+=========================================================*/
+
+ul{
+
+    list-style:none;
+
+}
+
+/*=========================================================
+  BOUTONS
+=========================================================*/
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    font:inherit;
+
+}
+
+/*=========================================================
+  INPUTS
+=========================================================*/
+
+input{
+
+    font:inherit;
+
+    outline:none;
+
+}
+
+/*=========================================================
+  PAGE
+=========================================================*/
+
+.page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:
+
+        1fr
+        520px;
+
+}
+
+/*=========================================================
+  GLASS EFFECT
+=========================================================*/
+
+.hero,
+.login-panel{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+/*=========================================================
+  SCROLLBAR
+=========================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#041321;
+
+}/*=========================================================
+  HERO
+=========================================================*/
+
+.hero{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #02111f 0%,
+            #06294d 45%,
+            #0b4b8a 100%
+        );
+
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(0,194,255,.18),
+            transparent 45%
+        );
+
+    pointer-events:none;
+
+}
+
+.hero-logo{
+
+    margin-bottom:40px;
+
+}
+
+.hero-logo h1{
+
+    font-size:56px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+    color:var(--white);
+
+}
+
+.hero-logo span{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:var(--secondary);
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.hero-slogan{
+
+    margin-bottom:45px;
+
+    font-size:18px;
+
+    color:var(--muted);
+
+}
+
+.hero-banner{
+
+    background:var(--glass);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:var(--radius);
+
+    padding:30px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.status-online{
+
+    display:inline-block;
+
+    background:rgba(0,200,83,.18);
+
+    color:#7CFFB2;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    margin-bottom:20px;
+
+    font-weight:600;
+
+}
+
+.hero-banner h2{
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.hero-banner p{
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+}
+
+.hero-features{
+
+    display:grid;
+
+    gap:16px;
+
+}
+
+.hero-features div{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:14px;
+
+    padding:16px 20px;
+
+    transition:var(--transition);
+
+}
+
+.hero-features div:hover{
+
+    transform:translateX(8px);
+
+    border-color:var(--secondary);
+
+}
+
+/*=========================================================
+  LOGIN PANEL
+=========================================================*/
+
+.login-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    padding:50px;
+
+    background:#ffffff;
+
+    color:#1b2530;
+
+    overflow-y:auto;
+
+}
+
+.login-header{
+
+    margin-bottom:35px;
+
+}
+
+.login-header h2{
+
+    font-size:34px;
+
+    color:#0b2d4f;
+
+    margin-bottom:10px;
+
+}
+
+.login-header p{
+
+    color:#607080;
+
+    font-size:16px;
+
+}
+
+/*=========================================================
+  TABS
+=========================================================*/
+
+.login-tabs{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:30px;
+
+}
+
+.tab{
+
+    flex:1;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    background:#edf2f8;
+
+    color:#2d3b49;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.tab:hover{
+
+    background:#dde8f5;
+
+}
+
+.tab.active{
+
+    background:var(--primary);
+
+    color:#ffffff;
+
+    box-shadow:0 10px 25px rgba(0,119,255,.30);
+
+}/*=========================================================
+  FORMULAIRES
+=========================================================*/
+
+.login-content{
+
+    width:100%;
+
+    animation:fadeIn .35s ease;
+
+}
+
+.login-content form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.login-content label{
+
+    font-weight:600;
+
+    color:#24425f;
+
+    font-size:15px;
+
+}
+
+/*=========================================================
+  INPUTS
+=========================================================*/
+
+.input{
+
+    width:100%;
+
+    height:54px;
+
+    border:2px solid #dbe5ef;
+
+    border-radius:14px;
+
+    padding:0 18px;
+
+    background:#ffffff;
+
+    color:#213243;
+
+    transition:var(--transition);
+
+    font-size:15px;
+
+}
+
+.input::placeholder{
+
+    color:#8b99a8;
+
+}
+
+.input:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(0,119,255,.15);
+
+}
+
+/*=========================================================
+  PASSWORD
+=========================================================*/
+
+.password-wrapper{
+
+    position:relative;
+
+}
+
+.password-wrapper .input{
+
+    padding-right:60px;
+
+}
+
+.password-toggle{
+
+    position:absolute;
+
+    right:12px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    background:transparent;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    color:#607080;
+
+}
+
+.password-toggle:hover{
+
+    color:var(--primary);
+
+}
+
+/*=========================================================
+  REMEMBER
+=========================================================*/
+
+.remember{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+    color:#506070;
+
+}
+
+.remember input{
+
+    width:18px;
+
+    height:18px;
+
+}
+
+/*=========================================================
+  BOUTON
+=========================================================*/
+
+.btn{
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+    box-shadow:0 12px 30px rgba(0,119,255,.30);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 18px 40px rgba(0,119,255,.35);
+
+}
+
+.btn:active{
+
+    transform:scale(.98);
+
+}
+
+/*=========================================================
+  ALERTES
+=========================================================*/
+
+.alert{
+
+    margin-top:25px;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.alert-error{
+
+    background:#ffe7e7;
+
+    color:#b00020;
+
+    border:1px solid #ffb5b5;
+
+}
+
+/*=========================================================
+  ANIMATION
+=========================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}/*=========================================================
+  OFFRES INTERNET
+=========================================================*/
+
+.offers{
+
+    margin-top:40px;
+
+}
+
+.offers h3{
+
+    font-size:24px;
+
+    color:#0b2d4f;
+
+    margin-bottom:25px;
+
+}
+
+.offer-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.offer-card{
+
+    background:#ffffff;
+
+    border:1px solid #e3ebf5;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:var(--transition);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.offer-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+}
+
+.offer-color{
+
+    height:8px;
+
+    width:100%;
+
+}
+
+.offer-color.green{
+
+    background:var(--green);
+
+}
+
+.offer-color.blue{
+
+    background:var(--primary);
+
+}
+
+.offer-color.purple{
+
+    background:var(--purple);
+
+}
+
+.offer-card h4{
+
+    padding:20px 20px 10px;
+
+    font-size:20px;
+
+    color:#18314b;
+
+}
+
+.offer-card ul{
+
+    padding:0 20px;
+
+}
+
+.offer-card li{
+
+    padding:8px 0;
+
+    color:#556677;
+
+    border-bottom:1px solid #eef3f8;
+
+}
+
+.offer-card li:last-child{
+
+    border-bottom:none;
+
+}
+
+.offer-button{
+
+    display:block;
+
+    margin:20px;
+
+    text-align:center;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:#25D366;
+
+    color:#ffffff;
+
+    font-weight:700;
+
+    transition:var(--transition);
+
+}
+
+.offer-button:hover{
+
+    background:#1fa855;
+
+    transform:translateY(-2px);
+
+}/*=========================================================
+  ASSISTANCE
+=========================================================*/
+
+.support{
+
+    margin-top:45px;
+
+}
+
+.support h3{
+
+    font-size:24px;
+
+    margin-bottom:20px;
+
+    color:#0b2d4f;
+
+}
+
+.support-buttons{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:15px;
+
+}
+
+.support-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:55px;
+
+    border-radius:14px;
+
+    font-weight:700;
+
+    color:#ffffff;
+
+    transition:var(--transition);
+
+}
+
+.support-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.whatsapp{
+
+    background:#25D366;
+
+}
+
+.call{
+
+    background:#0077ff;
+
+}
+
+.money{
+
+    background:#ff9800;
+
+}/*=========================================================
+  FOOTER
+=========================================================*/
+
+.portal-footer{
+
+    margin-top:50px;
+
+    padding-top:25px;
+
+    border-top:1px solid #e5e5e5;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    color:#6d7d8c;
+
+    font-size:14px;
+
+}
+
+.portal-footer div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}/*=========================================================
+  RESPONSIVE
+=========================================================*/
+
+@media screen and (max-width:1200px){
+
+    .page{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .hero{
+
+        padding:50px;
+
+    }
+
+    .login-panel{
+
+        padding:40px;
+
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    .hero{
+
+        padding:35px 25px;
+
+        text-align:center;
+
+    }
+
+    .hero-logo h1{
+
+        font-size:42px;
+
+    }
+
+    .hero-logo span{
+
+        font-size:18px;
+
+    }
+
+    .hero-banner h2{
+
+        font-size:28px;
+
+    }
+
+    .hero-features{
+
+        gap:12px;
+
+    }
+
+    .login-panel{
+
+        padding:30px 20px;
+
+    }
+
+    .login-header h2{
+
+        font-size:28px;
+
+    }
+
+    .login-tabs{
+
+        flex-direction:column;
+
+    }
+
+    .tab{
+
+        width:100%;
+
+    }
+
+    .offer-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .support-buttons{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media screen and (max-width:480px){
+
+    .hero{
+
+        padding:25px 18px;
+
+    }
+
+    .hero-logo h1{
+
+        font-size:34px;
+
+    }
+
+    .hero-banner{
+
+        padding:20px;
+
+    }
+
+    .hero-banner h2{
+
+        font-size:24px;
+
+    }
+
+    .login-panel{
+
+        padding:25px 15px;
+
+    }
+
+    .input{
+
+        height:50px;
+
+    }
+
+    .btn{
+
+        height:52px;
+
+    }
+
+}/*=========================================================
+  TRANSITIONS
+=========================================================*/
+
+.offer-card,
+.support-btn,
+.btn,
+.tab,
+.input,
+.hero-features div{
+
+    transition:all .30s ease;
+
+}/*=========================================================
+  FOCUS ACCESSIBILITÉ
+=========================================================*/
+
+button:focus,
+input:focus,
+a:focus{
+
+    outline:none;
+
+    box-shadow:0 0 0 4px rgba(0,119,255,.18);
+
+}/*=========================================================
+  SÉLECTION TEXTE
+=========================================================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:#ffffff;
+
+}/*=========================================================
+  ANIMATIONS PREMIUM
+=========================================================*/
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow:0 0 0 0 rgba(0,119,255,.40);
+    }
+
+    70%{
+        box-shadow:0 0 0 14px rgba(0,119,255,0);
+    }
+
+    100%{
+        box-shadow:0 0 0 0 rgba(0,119,255,0);
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.90);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes shine{
+
+    0%{
+
+        background-position:-250px;
+
+    }
+
+    100%{
+
+        background-position:350px;
+
+    }
+
+}/*=========================================================
+  HERO ANIMATIONS
+=========================================================*/
+
+.hero-logo{
+
+    animation:fadeUp .8s ease;
+
+}
+
+.hero-banner{
+
+    animation:zoomIn .9s ease;
+
+}
+
+.hero-features div{
+
+    animation:fadeUp 1s ease;
+
+}
+
+.status-online{
+
+    animation:pulse 2.5s infinite;
+
+}/*=========================================================
+  LOGIN PANEL
+=========================================================*/
+
+.login-panel{
+
+    animation:fadeUp .8s ease;
+
+}
+
+.login-content{
+
+    animation:fadeUp .5s ease;
+
+}/*=========================================================
+  OFFRES
+=========================================================*/
+
+.offer-card{
+
+    animation:zoomIn .8s ease;
+
+}
+
+.offer-card:hover{
+
+    animation:float .8s ease;
+
+}/*=========================================================
+  BOUTONS
+=========================================================*/
+
+.btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-180px;
+
+    width:120px;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.45),
+
+            transparent
+
+        );
+
+}
+
+.btn:hover::before{
+
+    animation:shine .8s linear;
+
+}/*=========================================================
+  SUPPORT
+=========================================================*/
+
+.support-btn:hover{
+
+    transform:translateY(-4px) scale(1.03);
+
+}/*=========================================================
+  INPUTS
+=========================================================*/
+
+.input:hover{
+
+    border-color:var(--secondary);
+
+}/*=========================================================
+  GLASSMORPHISM PREMIUM
+=========================================================*/
+
+.hero-banner,
+.offer-card,
+.support-btn{
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+.hero-banner{
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.18);
+
+}
+
+.offer-card{
+
+    background:rgba(255,255,255,.96);
+
+}
+
+.support-btn{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+}
+
+/*=========================================================
+  LOGIN PANEL
+=========================================================*/
+
+.login-panel{
+
+    box-shadow:
+        -15px 0 40px rgba(0,0,0,.08);
+
+}
+
+/*=========================================================
+  INPUTS
+=========================================================*/
+
+.input{
+
+    background:#ffffff;
+
+}
+
+.input:focus{
+
+    background:#ffffff;
+
+}
+
+/*=========================================================
+  TABS
+=========================================================*/
+
+.tab{
+
+    border:1px solid transparent;
+
+}
+
+.tab.active{
+
+    border-color:rgba(255,255,255,.20);
+
+}
+
+/*=========================================================
+  OFFER CARD
+=========================================================*/
+
+.offer-card h4{
+
+    font-weight:700;
+
+}
+
+.offer-card ul{
+
+    margin-top:10px;
+
+}
+
+.offer-card li{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+/*=========================================================
+  SUPPORT BUTTONS
+=========================================================*/
+
+.support-btn{
+
+    font-size:15px;
+
+    letter-spacing:.3px;
+
+}
+
+.support-btn.whatsapp:hover{
+
+    background:#20ba5a;
+
+}
+
+.support-btn.call:hover{
+
+    background:#0067d8;
+
+}
+
+.support-btn.money:hover{
+
+    background:#e38800;
+
+}
+
+/*=========================================================
+  FOOTER
+=========================================================*/
+
+.portal-footer{
+
+    opacity:.85;
+
+}
+
+.portal-footer div{
+
+    transition:.30s;
+
+}
+
+.portal-footer div:hover{
+
+    color:var(--primary);
+
+}/*=========================================================
+  MICRO-INTERACTIONS
+=========================================================*/
+
+.hero-logo h1{
+
+    transition:var(--transition);
+
+}
+
+.hero-logo h1:hover{
+
+    color:var(--secondary);
+
+    transform:scale(1.03);
+
+}
+
+.hero-logo span{
+
+    transition:var(--transition);
+
+}
+
+.hero-logo span:hover{
+
+    letter-spacing:2px;
+
+}
+
+.hero-banner{
+
+    transition:var(--transition);
+
+}
+
+.hero-banner:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.30);
+
+}
+
+.hero-features div{
+
+    cursor:default;
+
+}
+
+.hero-features div:hover{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+/*=========================================================
+  INPUTS
+=========================================================*/
+
+.input{
+
+    transition:
+
+        border-color .30s,
+
+        box-shadow .30s,
+
+        transform .20s;
+
+}
+
+.input:hover{
+
+    transform:translateY(-1px);
+
+}
+
+.input:focus{
+
+    transform:translateY(-2px);
+
+}
+
+/*=========================================================
+  PASSWORD BUTTON
+=========================================================*/
+
+.password-toggle{
+
+    transition:var(--transition);
+
+}
+
+.password-toggle:hover{
+
+    transform:translateY(-50%) scale(1.15);
+
+}
+
+/*=========================================================
+  TABS
+=========================================================*/
+
+.tab{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.tab::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:0;
+
+    width:0;
+
+    height:3px;
+
+    background:#ffffff;
+
+    transition:.30s;
+
+    transform:translateX(-50%);
+
+}
+
+.tab.active::after{
+
+    width:70%;
+
+}
+
+/*=========================================================
+  BUTTONS
+=========================================================*/
+
+.btn{
+
+    letter-spacing:.3px;
+
+}
+
+.btn:hover{
+
+    letter-spacing:.6px;
+
+}
+
+/*=========================================================
+  OFFER BUTTON
+=========================================================*/
+
+.offer-button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.offer-button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.35),
+
+            transparent
+
+        );
+
+}
+
+.offer-button:hover::before{
+
+    left:160%;
+
+    transition:.8s;
+
+}
+
+/*=========================================================
+  SUPPORT BUTTONS
+=========================================================*/
+
+.support-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.support-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    opacity:0;
+
+    transition:.30s;
+
+}
+
+.support-btn:hover::after{
+
+    opacity:1;
+
+}
+
+/*=========================================================
+  FOOTER
+=========================================================*/
+
+.portal-footer{
+
+    user-select:none;
+
+}
+
+.portal-footer div{
+
+    cursor:default;
+
+}/*=========================================================
+  UTILITAIRES
+=========================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-10{
+
+    margin-top:10px;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mt-30{
+
+    margin-top:30px;
+
+}
+
+.mb-10{
+
+    margin-bottom:10px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.mb-30{
+
+    margin-bottom:30px;
+
+}
+
+/*=========================================================
+  CURSEURS
+=========================================================*/
+
+button,
+a,
+.tab,
+.offer-button,
+.support-btn{
+
+    cursor:pointer;
+
+}
+
+/*=========================================================
+  SÉPARATEURS
+=========================================================*/
+
+hr{
+
+    border:none;
+
+    height:1px;
+
+    background:#e7edf5;
+
+    margin:30px 0;
+
+}
+
+/*=========================================================
+  BADGES
+=========================================================*/
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.badge-success{
+
+    background:rgba(0,200,83,.15);
+
+    color:var(--green);
+
+}
+
+.badge-primary{
+
+    background:rgba(0,119,255,.12);
+
+    color:var(--primary);
+
+}
+
+.badge-warning{
+
+    background:rgba(255,152,0,.15);
+
+    color:var(--orange);
+
+}
+
+/*=========================================================
+  LOADER
+=========================================================*/
+
+.loader{
+
+    width:42px;
+
+    height:42px;
+
+    border:4px solid rgba(0,119,255,.15);
+
+    border-top-color:var(--primary);
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin:auto;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*=========================================================
+  DÉSACTIVÉ
+=========================================================*/
+
+.disabled{
+
+    opacity:.55;
+
+    pointer-events:none;
+
+}
+
+/*=========================================================
+  OMBRES
+=========================================================*/
+
+.shadow-sm{
+
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+
+}
+
+.shadow{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+
+}
+
+.shadow-lg{
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+}
+
+/*=========================================================
+  BORDS ARRONDIS
+=========================================================*/
+
+.rounded{
+
+    border-radius:var(--radius);
+
+}
+
+.rounded-sm{
+
+    border-radius:10px;
+
+}
+
+.rounded-lg{
+
+    border-radius:24px;
+
+}/*=========================================================
+  COMPATIBILITÉ ET OPTIMISATIONS
+=========================================================*/
+
+/* Désactive le surlignage sur mobile */
+
+*{
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+/* Amélioration du rendu des polices */
+
+body{
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+
+    text-rendering:optimizeLegibility;
+
+}
+
+/* Images */
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+/* Boutons */
+
+button{
+
+    -webkit-appearance:none;
+
+    appearance:none;
+
+}
+
+/* Champs */
+
+input{
+
+    -webkit-appearance:none;
+
+    appearance:none;
+
+}
+
+/* Désactive le contour Firefox */
+
+::-moz-focus-inner{
+
+    border:0;
+
+}
+
+/* Liens */
+
+a{
+
+    transition:.30s ease;
+
+}
+
+a:hover{
+
+    opacity:.95;
+
+}
+
+/*=========================================================
+  IMPRESSION
+=========================================================*/
+
+@media print{
+
+    .hero{
+
+        display:none;
+
+    }
+
+    .support{
+
+        display:none;
+
+    }
+
+    .offer-button{
+
+        display:none;
+
+    }
+
+}
+
+/*=========================================================
+  PAYSAGE MOBILE
+=========================================================*/
+
+@media screen and (max-height:650px){
+
+    .page{
+
+        min-height:auto;
+
+    }
+
+    .hero{
+
+        padding:40px;
+
+    }
+
+    .login-panel{
+
+        padding:35px;
+
+    }
+
+}
+
+/*=========================================================
+  GRANDS ÉCRANS
+=========================================================*/
+
+@media screen and (min-width:1600px){
+
+    .page{
+
+        grid-template-columns:
+
+            1fr
+            650px;
+
+    }
+
+}
+
+/*=========================================================
+  PERFORMANCES
+=========================================================*/
+
+.offer-card,
+.btn,
+.support-btn,
+.tab{
+
+    will-change:transform;
+
+}
+
+/*=========================================================
+  FIN DES OPTIMISATIONS
+=========================================================*//*=========================================================
+  ZENAB HOTSPOT PREMIUM
+  FINITIONS
+=========================================================*/
+
+/*=========================================================
+  VARIABLES DE COULEUR
+=========================================================*/
+
+::placeholder{
+
+    color:#94a3b8;
+
+    opacity:1;
+
+}
+
+/*=========================================================
+  SÉLECTION
+=========================================================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:#ffffff;
+
+}
+
+/*=========================================================
+  LIENS
+=========================================================*/
+
+a{
+
+    text-decoration:none;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+/*=========================================================
+  BOUTONS
+=========================================================*/
+
+.btn:disabled{
+
+    opacity:.60;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+
+}
+
+.offer-button:active,
+.support-btn:active,
+.btn:active{
+
+    transform:scale(.98);
+
+}
+
+/*=========================================================
+  INPUTS
+=========================================================*/
+
+.input:disabled{
+
+    background:#f3f4f6;
+
+    cursor:not-allowed;
+
+}
+
+/*=========================================================
+  BARRE DE DÉFILEMENT
+=========================================================*/
+
+*{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:var(--primary) transparent;
+
+}
+
+/* Chrome */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+    height:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+/*=========================================================
+  SÉCURITÉ VISUELLE
+=========================================================*/
+
+button,
+input,
+a{
+
+    outline:none;
+
+}
+
+/*=========================================================
+  RÉDUCTION DES ANIMATIONS
+=========================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+/*=========================================================
+  VERSION
+=========================================================*/
+
+/*
+
+ZENAB Hotspot Premium
+Version : 1.0.0
+
+Compatible :
+
+✔ MikroTik RouterOS 6.49.x
+✔ MikroTik RouterOS 7.x
+✔ User Manager
+✔ Voucher
+✔ CHAP Login
+✔ Responsive
+✔ Mobile
+✔ Desktop
+
+Développé pour :
+
+ZENAB Informatique
+
+Performance • Qualité • Confiance
+
+*/

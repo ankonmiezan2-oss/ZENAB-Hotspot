@@ -1,0 +1,66 @@
+/* ==========================================================
+   ZENAB Hotspot Premium
+   Layout : Grid
+   Version : 0.1.0
+========================================================== */
+
+body{
+    background: linear-gradient(
+        135deg,
+        var(--bg-dark),
+        var(--bg-main),
+        var(--bg-light)
+    );
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+}
+
+.page{
+
+    width:100%;
+
+    max-width:1200px;
+
+    display:grid;
+
+    grid-template-columns:1fr 420px;
+
+    gap:50px;
+
+    align-items:center;
+
+}
+
+.hero{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.login-panel{
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:var(--card-radius);
+
+    padding:var(--card-padding);
+
+    box-shadow:var(--shadow-lg);
+
+}
